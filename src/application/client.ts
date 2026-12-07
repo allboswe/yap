@@ -1,5 +1,6 @@
 import { Client, Events, ActivityType, GatewayIntentBits } from "discord.js";
 
+import { loadCommands, loadEvents } from "./loaders.js";
 import { environment } from "../configuration/environment.js";
 import { logging } from "../utilities/logging.js";
 
@@ -19,6 +20,14 @@ export const client = new Client({
 });
 
 export async function connect(): Promise<void> {
+  logging.info("Loading application commands...");
+  await loadCommands();
+  logging.info("Loaded application commands.");
+
+  logging.info("Loading application events...");
+  await loadEvents(client);
+  logging.info("Loaded application events.");
+
   logging.info("Connecting to Discord...");
   await client.login(environment.DISCORD_TOKEN);
 }
