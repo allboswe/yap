@@ -1,2 +1,3 @@
-# Ignore stored third-party libraries and dependencies.
+.env
+dist
 node_modules
