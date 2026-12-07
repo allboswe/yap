@@ -1,0 +1,48 @@
+{
+  "bugs": {
+    "url": "https://github.com/allboswe/yap/issues"
+  },
+  "main": "dist/index.js",
+  "name": "yap",
+  "type": "module",
+  "author": {
+    "url": "https://github.com/allboswe",
+    "name": "allboswe",
+    "email": "144160365+allboswe@users.noreply.github.com"
+  },
+  "engines": {
+    "npm": ">=11.21.3",
+    "node": ">=26.14.0"
+  },
+  "license": "AGPL-3.0-only",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "tsx watch --env-file=.env src/index.ts",
+    "build": "tsc",
+    "start": "node --env-file=.env dist/index.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "homepage": "https://github.com/allboswe/yap#readme",
+  "keywords": [],
+  "repository": {
+    "url": "git+https://github.com/allboswe/yap.git",
+    "type": "git"
+  },
+  "description": "A Discord digital assistant who can do most of the things that you can think of.",
+  "allowScripts": {
+    "esbuild@0.28.2": true
+  },
+  "dependencies": {
+    "discord.js": "^14.28.1",
+    "mongodb": "^7.10.0",
+    "ollama": "^0.6.4",
+    "pino": "^10.4.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "pino-pretty": "^13.2.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}
