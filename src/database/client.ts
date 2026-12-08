@@ -52,3 +52,12 @@ export async function disconnectDatabase(): Promise<void> {
   database = undefined;
   logging.info("The database connection has been disconnected.");
 }
+
+export async function pingDatabase(): Promise<number> {
+  const database = getDatabase();
+  const start = performance.now();
+
+  await database.command({ ping: 1 }, { signal: AbortSignal.timeout(5_000) });
+
+  return performance.now() - start;
+}
