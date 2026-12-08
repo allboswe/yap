@@ -2,6 +2,7 @@ import type { ChatInputCommandInteraction, Client, ClientEvents, SlashCommandBui
 
 export interface Command {
   data: Pick<SlashCommandBuilder, "name" | "toJSON">;
+  cooldown?: number;
   execute(interaction: ChatInputCommandInteraction): Promise<void>;
 }
 
