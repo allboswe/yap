@@ -28,3 +28,19 @@ export async function initializeOllama(): Promise<void> {
     parameterSize: model.details.parameter_size
   }, "The Ollama connection has been established.");
 }
+
+export async function pingOllama(): Promise<number> {
+  const start = performance.now();
+  const response = await fetch(
+    `${environment.OLLAMA_HOST}/api/tags`,
+    { signal: AbortSignal.timeout(5_000) },
+  );
+
+  if (!response.ok) {
+    throw new Error(`Ollama returned HTTP ${response.status}.`);
+  }
+
+  await response.json();
+
+  return performance.now() - start;
+}
