@@ -5,18 +5,23 @@ import { pingOllama } from "../../bot/client.js";
 import { pingDatabase } from "../../database/client.js";
 import { logging } from "../../utilities/logging.js";
 
-function formatLatency(latency: number | null): string {
+function formatLatency(
+  latency: number | null,
+  thresholds: [number, number, number] = [100, 250, 500]
+): string {
   if (latency === null || !Number.isFinite(latency) || latency < 0) {
-    return ":red_circle: Unavailable"
+    return ":red_circle: Unavailable";
   }
 
-  const indicator =
-    latency < 100 ? ":green_circle:" :
-    latency < 250 ? ":yellow_circle:" :
-    latency < 500 ? ":orange_circle:" :
-    "red_circle:";
+  const [good, fair, slow] = thresholds;
 
-  return `${indicator} ${latency.toFixed(2)}ms`;
+  const indicator =
+    latency < good ? ":green_circle:" :
+    latency < fair ? ":yellow_circle:" :
+    latency < slow ? ":orange_circle:" :
+    ":red_circle:";
+
+  return `${indicator} ${latency.toFixed(2)} ms`;
 }
 
 function formatUptime(uptime: number): string {
@@ -32,10 +37,13 @@ function formatUptime(uptime: number): string {
     hours > 0 ? `${hours}h` : null,
     minutes > 0 ? `${minutes}m` : null,
     `${remaining}s`
-  ].filter(Boolean).join("");
+  ].filter(Boolean).join(" ");
 }
 
-async function measureLatency(service: string, measure: () => Promise<number>): Promise<number | null> {
+async function measureLatency(
+  service: string,
+  measure: () => Promise<number>
+): Promise<number | null> {
   try {
     return await measure();
   } catch (error) {
@@ -44,7 +52,7 @@ async function measureLatency(service: string, measure: () => Promise<number>): 
       service
     }, "The service latency could not be measured.");
 
-  return null;
+    return null;
   }
 }
 
@@ -52,9 +60,12 @@ export default {
   data: new SlashCommandBuilder()
     .setName("ping")
     .setDescription("Check latency."),
+
   cooldown: 60,
+
   async execute(interaction) {
     const start = performance.now();
+
     await interaction.deferReply();
 
     const restLatency = performance.now() - start;
@@ -73,7 +84,8 @@ export default {
     ].every((latency) =>
       latency !== null &&
       Number.isFinite(latency) &&
-      latency >= 0);
+      latency >= 0
+    );
 
     const embed = new EmbedBuilder()
       .setColor(operational ? 0x5865F2 : 0xF0B232)
@@ -86,8 +98,8 @@ export default {
           inline: true
         },
         {
-          name: "Discord REST API",
-          value: formatLatency(restLatency),
+          name: "Discord Response",
+          value: formatLatency(restLatency, [500, 1_000, 2_000]),
           inline: true
         },
         {
@@ -97,12 +109,12 @@ export default {
         },
         {
           name: "Ollama",
-          value: formatLatency(ollamaLatency),
+          value: formatLatency(ollamaLatency, [10, 50, 100]),
           inline: true
         },
         {
           name: "MongoDB",
-          value: formatLatency(databaseLatency),
+          value: formatLatency(databaseLatency, [10, 50, 100]),
           inline: true
         },
         {
@@ -117,7 +129,9 @@ export default {
         }
       )
       .setFooter({
-        text: operational ? "All services online." : "One or more services offline.",
+        text: operational
+          ? "All services responding."
+          : "One or more services unavailable.",
         iconURL: interaction.client.user.displayAvatarURL()
       })
       .setTimestamp();
@@ -125,5 +139,5 @@ export default {
     await interaction.editReply({
       embeds: [embed]
     });
-  },
+  }
 } satisfies Command;
