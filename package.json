@@ -15,12 +15,15 @@
     "node": ">=26.14.0"
   },
   "license": "AGPL-3.0-only",
+  "private": true,
   "version": "1.0.0",
   "scripts": {
     "dev": "node --import=tsx --env-file=.env src/index.ts",
     "build": "tsc",
     "start": "node --env-file=.env dist/index.js",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "commands:deploy": "tsx --env-file=.env src/application/api/register-slash-commands.ts",
+    "commands:deploy:global": "tsx --env-file=.env src/application/api/register-slash-commands.ts --global"
   },
   "homepage": "https://github.com/allboswe/yap#readme",
   "keywords": [],
