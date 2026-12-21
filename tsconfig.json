@@ -1,0 +1,33 @@
+{
+  "compilerOptions": {
+    "lib": ["ES2025"],
+    "types": ["node"],
+    "module": "NodeNext",
+    "outDir": "./dist",
+    "strict": true,
+    "target": "ES2025",
+    "rootDir": "./src",
+    "sourceMap": true,
+    "incremental": true,
+    "skipLibCheck": true,
+    "noEmitOnError": true,
+    "esModuleInterop": true,
+    "isolatedModules": true,
+    "tsBuildInfoFile": "./dist/.tsbuildinfo",
+    "moduleResolution": "NodeNext",
+    "noImplicitReturns": true,
+    "resolveJsonModule": true,
+    "verbatimModuleSyntax": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "noFallthroughCasesInSwitch": true,
+    "forceConsistentCasingInFileNames": true,
+  },
+  "exclude": [
+    "node_modules",
+    "dist"
+  ],
+  "include": [
+    "src/**/*.ts"
+  ]
+}
