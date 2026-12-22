@@ -1,4 +1,4 @@
-import { Client, Events, ActivityType, GatewayIntentBits } from "discord.js";
+import { Client, GatewayIntentBits, Partials } from "discord.js";
 
 import { loadCommands, loadEvents } from "./loaders.js";
 import { environment } from "../configuration/environment.js";
@@ -9,6 +9,9 @@ export const client = new Client({
     GatewayIntentBits.DirectMessages,
     GatewayIntentBits.Guilds,
     GatewayIntentBits.GuildMessages
+  ],
+  partials: [
+    Partials.Channel
   ],
   allowedMentions: {
     parse: [],
